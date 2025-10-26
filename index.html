@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; background-color: #f7f7f7; }
+h1 { color: #333; }
+button { background-color: #4CAF50; color: white; padding: 10px 20px; margin: 5px; border: none; border-radius:5px; cursor:pointer; }
+button:hover { background-color: #45a049; }
+#output { margin-top: 20px; background: #fff; border:1px solid #ddd; padding:15px; border-radius:5px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<h1>Employee Management</h1>
+
+<button onclick="PrintDeveloperbyMap()">Print Developer (Map)</button>
+<button onclick="PrintDeveloperbyForEach()">Print Developer (ForEach)</button>
+<button onclick="addData()">Add Data</button>
+<button onclick="removeAdmin()">Remove Admin</button>
+<button onclick="ConcatinateArray()">Concatenate Array</button>
+
+<div id="output"><b>Output will appear here...</b></div>
+
+<script>
+let employees = [
+  { id: 1, name: "john", age: "18", profession: "developer" },
+  { id: 2, name: "jack", age: "20", profession: "developer" },
+  { id: 3, name: "karen", age: "19", profession: "admin" },
+];
+
+// Helper function to safely get the output div
+function getOutputDiv() {
+  const div = document.getElementById("output");
+  if (!div) throw new Error("Output div not found");
+  div.innerHTML = ""; // Clear previous output
+  return div;
+}
+
+function PrintDeveloperbyMap() {
+  const outputDiv = getOutputDiv();
+  outputDiv.innerHTML = "<b>Developers (Using map):</b>\n";
+  employees.map(emp => {
+    if(emp.profession === "developer"){
+      outputDiv.innerHTML += JSON.stringify(emp) + "\n";
+      console.log(emp);
+    }
+  });
+}
+
+function PrintDeveloperbyForEach() {
+  const outputDiv = getOutputDiv();
+  outputDiv.innerHTML = "<b>Developers (Using forEach):</b>\n";
+  employees.forEach(emp => {
+    if(emp.profession === "developer"){
+      outputDiv.innerHTML += JSON.stringify(emp) + "\n";
+      console.log(emp);
+    }
+  });
+}
+
+function addData() {
+  employees.push({ id: 4, name:"susan", age:"20", profession:"intern" });
+  const outputDiv = getOutputDiv();
+  outputDiv.innerHTML = "<b>After Adding Data:</b>\n" + JSON.stringify(employees, null, 2);
+  console.log(employees);
+}
+
+function removeAdmin() {
+  employees = employees.filter(emp => emp.profession !== "admin");
+  const outputDiv = getOutputDiv();
+  outputDiv.innerHTML = "<b>After Removing Admin:</b>\n" + JSON.stringify(employees, null, 2);
+  console.log(employees);
+}
+
+function ConcatinateArray() {
+  const newArr = [
+    { id:5, name:"alice", age:"22", profession:"designer" },
+    { id:6, name:"bob", age:"23", profession:"manager" },
+    { id:7, name:"charlie", age:"24", profession:"tester" }
+  ];
+  const combined = employees.concat(newArr);
+  const outputDiv = getOutputDiv();
+  outputDiv.innerHTML = "<b>After Concatenating Arrays:</b>\n" + JSON.stringify(combined, null, 2);
+  console.log(combined);
+}
+</script>
+
+</body>
+</html>
